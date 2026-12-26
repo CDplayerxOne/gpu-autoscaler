@@ -1,0 +1,16 @@
+[project]
+name = "gpu-autoscaler"
+version = "0.1.0"
+description = "Trace-driven simulation of predictive GPU autoscaling for LLM inference"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "numpy", "scipy", "pandas", "pyarrow", "simpy", "scikit-learn",
+    "matplotlib", "plotly", "streamlit",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "jupyterlab", "ipykernel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
