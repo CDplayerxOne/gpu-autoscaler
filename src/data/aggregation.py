@@ -27,16 +27,26 @@ def split_chronologically(df, train_size=0.6, validate_size=0.2):
     """Split sorted requests at elapsed-time boundaries on the minute grid."""
     if not 0 < train_size < train_size + validate_size < 1:
         raise ValueError("All three partitions need positive fractions")
+
     ts = df["TIMESTAMP"]
+
     if ts.empty or not ts.is_monotonic_increasing:
         raise ValueError("Expected nonempty, sorted request timestamps")
+
     start = ts.iloc[0].floor("min")
+
     minutes = int((ts.iloc[-1].floor("min") - start) / pd.Timedelta(minutes=1)) + 1
-    edges = [start + pd.Timedelta(minutes=round(minutes * fraction))
-             for fraction in (train_size, train_size + validate_size)]
+
+    edges = [
+        start + pd.Timedelta(minutes=round(minutes * fraction))
+        for fraction in (train_size, train_size + validate_size)
+    ]
+
     i, j = ts.searchsorted(edges)
+
     if not 0 < i < j < len(df):
         raise ValueError("Empty partition. Check coverage and split fractions.")
+
     return df.iloc[:i], df.iloc[i:j], df.iloc[j:]
 
 
